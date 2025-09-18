@@ -1,0 +1,111 @@
+
+
+
+<!-- carrusel final -->
+  <link rel="stylesheet" href="carrusel-final.css">
+
+
+<div class="carousel" id="miCarrusel" aria-roledescription="carrusel">
+  <div class="carousel-track" role="group" aria-label="lista de diapositivas">
+    <div class="carousel-slide" aria-roledescription="slide" aria-label="1 de 5">
+      <img src="carrusel hd.jpg" alt="Imagen 1">
+    </div>
+    <div class="carousel-slide" aria-roledescription="slide" aria-label="2 de 5">
+      <img src="carrusel 2hd.PNG" alt="Imagen 2">
+    </div>
+    <div class="carousel-slide" aria-roledescription="slide" aria-label="3 de 5">
+      <img src="carrusel 3hd.PNG" alt="Imagen 3">
+    </div>
+    <div class="carousel-slide" aria-roledescription="slide" aria-label="4 de 5">
+      <img src="https://picsum.photos/id/1020/1200/675" alt="Imagen 4">
+    </div>
+    <div class="carousel-slide" aria-roledescription="slide" aria-label="5 de 5">
+      <img src="https://picsum.photos/id/1024/1200/675" alt="Imagen 5">
+    </div>
+  </div>
+
+  <!-- Botones -->
+  <button class="carousel-btn carousel-prev" aria-label="Anterior" title="Anterior">❮</button>
+  <button class="carousel-btn carousel-next" aria-label="Siguiente" title="Siguiente">❯</button>
+
+  <!-- Puntos -->
+  <div class="carousel-dots" aria-label="Controles de navegación">
+    <button class="dot" aria-label="Ir a la 1"></button>
+    <button class="dot" aria-label="Ir a la 2"></button>
+    <button class="dot" aria-label="Ir a la 3"></button>
+    <button class="dot" aria-label="Ir a la 4"></button>
+    <button class="dot" aria-label="Ir a la 5"></button>
+  </div>
+</div>
+
+<script>
+(function () {
+  const carousel = document.getElementById('miCarrusel');
+  const track = carousel.querySelector('.carousel-track');
+  const slides = Array.from(carousel.querySelectorAll('.carousel-slide'));
+  const prevBtn = carousel.querySelector('.carousel-prev');
+  const nextBtn = carousel.querySelector('.carousel-next');
+  const dots = Array.from(carousel.querySelectorAll('.dot'));
+
+  let index = 0;
+  let autoplayMs = 3000;
+  let timer = null;
+  let isHover = false;
+
+  function goTo(i) {
+    index = (i + slides.length) % slides.length;
+    track.style.transform = `translateX(-${index * 100}%)`;
+    dots.forEach((d, k) => d.classList.toggle('active', k === index));
+  }
+
+  function next() { goTo(index + 1); }
+  function prev() { goTo(index - 1); }
+
+  function start() {
+    if (timer) clearInterval(timer);
+    timer = setInterval(() => { if (!isHover) next(); }, autoplayMs);
+  }
+  function stop() { if (timer) clearInterval(timer); }
+
+  nextBtn.addEventListener('click', () => { next(); start(); });
+  prevBtn.addEventListener('click', () => { prev(); start(); });
+  dots.forEach((dot, i) => dot.addEventListener('click', () => { goTo(i); start(); }));
+
+  carousel.addEventListener('mouseenter', () => { isHover = true; });
+  carousel.addEventListener('mouseleave', () => { isHover = false; });
+
+  carousel.setAttribute('tabindex', '0');
+  carousel.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { next(); start(); }
+    if (e.key === 'ArrowLeft') { prev(); start(); }
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stop(); else start();
+  });
+
+  let startX = 0, dx = 0, touching = false;
+  track.addEventListener('touchstart', (e) => {
+    touching = true;
+    startX = e.touches[0].clientX;
+    dx = 0;
+    stop();
+  }, { passive: true });
+
+  track.addEventListener('touchmove', (e) => {
+    if (!touching) return;
+    dx = e.touches[0].clientX - startX;
+  }, { passive: true });
+
+  track.addEventListener('touchend', () => {
+    touching = false;
+    if (Math.abs(dx) > 40) {
+      if (dx < 0) next(); else prev();
+    }
+    start();
+  });
+
+  goTo(0);
+  start();
+})();
+</script>

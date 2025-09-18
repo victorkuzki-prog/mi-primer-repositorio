@@ -1,0 +1,271 @@
+header{
+  display: flex;
+  
+}
+.logo{
+  display: flex;
+  align-items: center;
+}
+
+.logo img{
+  height: 90px;
+  width: 140px;
+  
+}
+:root{
+  --bg: #f7fafc;
+  --card: transparent;
+  --ink: #0f172a;
+  --muted: #475569;
+  --brand: #1e90ff;
+  --brand-2: #00b894;
+  --line: #1a7cfb;
+  --shadow: 0 4px 10px rgba(0,0,0,.08);
+    }
+
+   * { box-sizing: border-box; margin:0; padding:0;
+  
+  }
+body {
+  font-family: Inter, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.;
+  
+}
+    
+    @media (prefers-color-scheme: dark){
+      :root{
+        --bg: #0b1220;
+        --card: #0f172a;
+        --ink: #e2e8f0;
+        --muted: #94a3b8;
+        --brand: #38bdf8;
+        --brand-2: #2dd4bf;
+        --ring: rgba(56,189,248,.35);
+        --line: #1e293b;
+        --shadow: 0 10px 30px rgba(0,0,0,.35);
+      }
+      
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      
+    }
+
+    .acces a{
+      display: flex;
+      
+    
+
+    }
+
+    /* Layout */
+    .container{ width: min(1200px, 92%); margin-inline:auto;
+    
+    }
+
+
+  
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  backdrop-filter: saturate(180%) blur(10px);
+  background: color-mix(in oklab, var(--bg) 85%, transparent);
+  border-bottom: 5px solid var(--line);
+  width: 100%;
+}
+    .navbar{ display:flex; align-items:center; justify-content:space-between; padding: 14px 0; gap: 16px; }
+    .brand{ display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit; }
+    .brand-logo{ width:38px; height:38px; border-radius:12px; display:grid; place-items:center; background:linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow: var(--shadow); }
+    .brand-logo svg{ filter: drop-shadow(0 2px 6px rgba(0,0,0,.2)); }
+    .brand h1{ font-size: clamp(18px, 2.4vw, 22px); margin:0; letter-spacing:.2px; }
+    nav ul{ display:flex; gap: 8px; list-style:none; padding:0; margin:0; align-items:center; }
+    nav a{ text-decoration:none; color:var(--muted); font-weight: 600; padding:10px 14px; border-radius: 12px; }
+    nav a:hover, nav a:focus{ color:var(--ink); background: var(--card); box-shadow: var(--shadow); outline: none; }
+    .cta{ display:inline-block; background: linear-gradient(135deg, var(--brand), var(--brand-2)); color:white; padding:10px 16px; border-radius: 14px; font-weight:700; text-decoration:none; box-shadow: var(--shadow); }
+    .cta:hover{ transform: translateY(-1px); }
+
+    
+
+.enlace-nav:hover,
+.enlace-nav.activo {
+    background-color: transparent;
+    
+}
+
+/* Menú desplegable */
+.menu-desplegable {
+    position: relative;
+}
+
+.submenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #34545eb0;
+    min-width: 200px;
+    list-style: none;
+    padding: 0.5rem 0;
+    border-radius: 4px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    display: none;
+}
+
+.submenu a {
+    display: block;
+    padding: 0.5rem 1rem;
+    color: #ecf0f1;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.submenu a:hover {
+    background-color: #2dd4bf;
+}
+
+/* boton de registrar emergente*/
+
+/* Botón que abre el modal */
+.btn-login {
+  padding: 12px 25px;
+  background: linear-gradient(135deg, #4da6ff, #1a75ff);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+}
+.btn-login:hover {
+  background: linear-gradient(135deg, #66b3ff, #3399ff);
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+}
+
+/* Contenido */
+.modal-content {
+  background: #fff;
+  padding: 25px;
+  width: 400px;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Animación */
+@keyframes fadeIn {
+  from {opacity: 0; transform: scale(0.9);}
+  to {opacity: 1; transform: scale(1);}
+}
+
+/* Botón cerrar */
+.close {
+  float: right;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* === Estilos del formulario original === */
+.form-container {
+  width: 100%;
+  background: #fff;
+}
+
+.title {
+  text-align: center;
+  margin: 10px 0 20px;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.input {
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.form-btn {
+  padding: 12px;
+  border-radius: 6px;
+  border: none;
+  background: teal;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.form-btn:hover {
+  background: #007777;
+}
+
+.sign-up-label {
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.sign-up-link {
+  color: teal;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.buttons-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.apple-login-button,
+.google-login-button {
+  padding: 10px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.apple-login-button {
+  background: #000;
+  color: #fff;
+}
+
+.google-login-button {
+  border: 1px solid #aaa;
+}
+
+
+
